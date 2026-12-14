@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Atlas 3D de Mineralogía: 6212 minerales en 3D, óptica, petrografía, yacimientos y geología del Perú. Autor: Ing. Carlo Magno ORMACHEA VALDEZ.">
+<meta name="author" content="Ing. Carlo Magno ORMACHEA VALDEZ">
+<meta name="theme-color" content="#b0174d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icono-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Ing. Carlo Magno ORMACHEA VALDEZ">
+<title>Atlas 3D de Mineralogía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE   manual de laboratorio de mineralogía: preciso, ordenado, cada dato con su fuente
+IDEA    la vitrina del museo (cristal iluminado sobre negro) junto a la ficha de colección
+PICTURE el cristal o la estructura en 3D ocupa el centro; ficha a la derecha, catálogo a la izquierda
+COLOUR  vitrina negro-azulada; papel claro u oscuro según tema; acento rodocrosita; amarillo = luz/rayos
+TYPE    Archivo para títulos, Source Sans 3 para texto y cifras tabulares
+LAYOUT  catálogo | vitrina 3D | ficha; en pantallas estrechas se apilan
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#f2f3f5,#0f1216);--card:light-dark(#ffffff,#171b21);--ink:light-dark(#14181e,#e8ebf0);
+  --mute:light-dark(#5b6471,#9aa4b2);--line:light-dark(#dde1e7,#2a3039);--well:light-dark(#eef0f3,#11151a);
+  --accent:light-dark(#c2255c,#ff5d8f);--beam:light-dark(#a87d00,#ffd400);--stage:#0b0f14;--ok:light-dark(#2b7a4b,#5fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 "Source Sans 3",system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;margin:0;line-height:1.12}
+button,input,select{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+/* cabecera */
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:10px max(1.5vw,12px);background:var(--card);border-bottom:1px solid var(--line)}
+header h1{font-size:21px;font-weight:800}
+header .sub{color:var(--mute);font-size:13.5px}
+header .autor{font-size:13.5px;color:var(--ink)}
+header .autor b{font-weight:600}header .autor a{color:inherit}
+nav.pages{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.pages button{border:0;background:none;padding:0 14px;min-height:42px;border-radius:9px;cursor:pointer;font-weight:600;color:var(--mute)}
+nav.pages button[aria-current=page]{background:var(--ink);color:var(--card)}
+.page{display:none;flex:1;min-height:0}.page.on{display:grid}
+
+/* atlas */
+#atlas{grid-template-columns:270px minmax(0,1fr) 450px}
+.catalog{border-right:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;min-height:0}
+.filters{padding:12px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
+.filters input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--well);font-size:16px}
+.filters select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--well);min-height:40px}
+.count{font-size:13px;color:var(--mute)}
+.list{overflow-y:auto;flex:1}
+.list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 12px;cursor:pointer}
+.list button:hover{background:var(--well)}
+.list button[aria-current=true]{background:color-mix(in srgb,var(--accent) 13%,transparent);box-shadow:inset 3px 0 var(--accent)}
+.list b{font-family:Archivo,sans-serif;font-size:15px}
+.list .f{color:var(--mute);font-size:13px;margin-left:6px}
+.tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.tag{font-size:11.5px;padding:1px 7px;border-radius:10px;background:var(--well);color:var(--mute);white-space:nowrap}
+.tag.o{background:color-mix(in srgb,var(--beam) 20%,transparent)}
+.tag.s{background:none;border:1px solid var(--line)}
+.tag.s.x{border-color:#2e8b57;color:#2e8b57}.tag.s.l{border-color:var(--accent);color:var(--accent)}
+.ycard{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0;background:var(--card)}
+.ycard h3{margin:0 0 4px}.ycard .met{color:var(--mute);font-size:13.5px}
+.ycard .rol{margin:6px 0}.ycard .rol b{display:inline-block;min-width:110px;font-size:13px;color:var(--mute);font-weight:600}
+.rolchip{display:inline-block;font-size:12px;border-radius:6px;padding:1px 7px;margin-right:4px;border:1px solid var(--line)}
+.r-mena{background:color-mix(in srgb,#d4a017 22%,transparent)}.r-supergénico{background:color-mix(in srgb,#2e8b57 20%,transparent)}.r-ganga{background:color-mix(in srgb,#888 18%,transparent)}.r-alteración{background:color-mix(in srgb,#c27ba0 22%,transparent)}.r-indicador{background:color-mix(in srgb,#4f8fd6 20%,transparent)}
+.more{display:block;width:calc(100% - 24px);margin:10px 12px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
+.warn{border-left:4px solid #d9534f;background:color-mix(in srgb,#d9534f 9%,transparent);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:14px}
+.info2{border-left:4px solid #4f8fd6;background:color-mix(in srgb,#4f8fd6 9%,transparent);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:14px}
+
+.stage{position:relative;background:radial-gradient(120% 90% at 50% 40%,#18212d 0%,var(--stage) 70%);overflow:hidden;min-height:420px}
+.labels{position:absolute;inset:0;pointer-events:none}
+.ov{position:absolute;color:#e8ecf2;font-size:13px}
+.ov.info{top:10px;left:10px;background:rgba(10,14,20,.74);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:9px 12px;max-width:min(340px,62%);pointer-events:none}
+.ov.info b{font:700 17px Archivo,sans-serif;display:block}
+.ov.info small{color:#9aa6b6;display:block}
+.ov.views{top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:60%}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--well)}
+.seg button{border:0;background:none;padding:0 12px;min-height:40px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card);font-weight:600}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+.ov .seg{background:rgba(10,14,20,.72);border-color:rgba(255,255,255,.16)}
+.ov .seg button{color:#e8ecf2;border-color:rgba(255,255,255,.16)}
+.ov .seg button[aria-pressed=true]{background:#e8ecf2;color:#0b0f14}
+.ov.toggles{bottom:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:70%}
+.chipt{display:flex;align-items:center;gap:6px;background:rgba(10,14,20,.72);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:0 11px;min-height:36px;cursor:pointer;color:#e8ecf2;font-size:13.5px}
+.chipt input{accent-color:#ff5d8f;width:16px;height:16px}
+.ov.legend{left:10px;bottom:10px;display:flex;flex-direction:column;gap:4px;max-width:46%;pointer-events:none}
+.ov.legend span{display:flex;align-items:center;gap:6px;background:rgba(10,14,20,.62);padding:2px 8px;border-radius:8px;width:fit-content}
+.ov.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.ov.note{left:50%;transform:translateX(-50%);bottom:54px;background:rgba(10,14,20,.8);padding:6px 12px;border-radius:8px;max-width:80%;text-align:center;color:#c9d2de;pointer-events:none}
+.lbl{color:#e8ecf2;font:600 12.5px Archivo,sans-serif;text-shadow:0 1px 3px #000}
+.lbl.axis{font-size:16px}.ax-a{color:#ff8a8a}.ax-b{color:#7be495}.ax-c{color:#8cc0ff}
+.lbl.sym,.lbl.opt{background:rgba(0,0,0,.55);padding:0 5px;border-radius:4px}
+.lbl.acc{color:#ff8fb1}.lbl.beam{color:#ffe266;font-size:12px}
+.lbl.hkl{font-size:11.5px;color:#fff;background:rgba(20,26,36,.55);padding:0 4px;border-radius:4px}
+.tip{position:absolute;pointer-events:none;background:#0b0f14;color:#e8ecf2;border:1px solid #2c3644;border-radius:8px;padding:6px 9px;font-size:13px;display:none;z-index:5;white-space:nowrap}
+
+.ficha{border-left:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;min-height:0}
+.ftabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);flex:none}
+.ftabs button{flex:none;border:0;background:none;padding:0 12px;min-height:44px;cursor:pointer;color:var(--mute);border-bottom:3px solid transparent;font-weight:600}
+.ftabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.fbody{overflow-y:auto;flex:1;padding:14px 16px 40px}
+.fbody h2{font-size:22px}
+.fbody h3{font-size:15px;margin:18px 0 6px}
+.lead{color:var(--mute);margin:4px 0 10px}
+dl.kv{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:0;margin:0;font-size:14.5px}
+dl.kv dt{color:var(--mute);padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+dl.kv dd{margin:0;padding:6px 0;border-bottom:1px solid var(--line)}
+dl.kv dd.empty{color:var(--mute);font-style:italic}
+.src{font-size:12.5px;color:var(--mute)}
+.box{background:var(--well);border-radius:10px;padding:10px 12px;margin:8px 0}
+.box.book{border-left:4px solid var(--accent)}
+.box.web{border-left:4px solid #4f8fd6}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--well);border:1px solid var(--line);margin:2px 3px 2px 0}
+.fig{position:relative;width:100%;background:var(--well);border-radius:10px;margin:6px 0}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:13px;color:var(--mute);margin:2px 0 10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+label.lab{font-weight:600;font-size:14px;display:block;margin-top:8px}
+select.sel{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--well);min-height:40px;width:100%}
+.bar{height:10px;border-radius:5px;background:var(--line);position:relative;margin:8px 0 18px}
+.bar i{position:absolute;top:-5px;width:4px;height:20px;background:var(--accent);border-radius:2px}
+.bar span{position:absolute;top:12px;font-size:11px;color:var(--mute);transform:translateX(-50%)}
+.rocks p{margin:4px 0;font-size:14.5px}
+.rocks b{color:var(--accent);font-weight:700;font-size:13px}
+.swatch{display:inline-block;width:44px;height:28px;border-radius:6px;border:1px solid var(--line);vertical-align:middle;margin-right:8px}
+
+/* páginas de teoría, identificador y fuentes */
+#teoria{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#teoria .stage{min-height:0}
+.doc{overflow-y:auto;padding:18px clamp(14px,2.5vw,32px) 60px;background:var(--card);min-height:0}
+.doc h2{font-size:24px;margin:22px 0 6px}.doc h2:first-child{margin-top:0}
+.doc p{max-width:72ch}
+.tsec{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;position:sticky;top:-18px;background:var(--card);padding:8px 0;z-index:2}
+.tsec a{padding:4px 11px;border-radius:16px;background:var(--well);color:var(--ink);text-decoration:none;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:13px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.pick{cursor:pointer}tr.pick:hover td{background:var(--well)}
+tr.sel td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.scroll{overflow-x:auto}
+button.mini{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:1px 9px;min-height:28px;cursor:pointer;font-size:13px;margin:1px 2px}
+button.mini:hover{border-color:var(--accent)}
+#ident,#fuentes{grid-template-columns:1fr}
+/* yacimientos y geología del Perú */
+#yacim,#geo{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+.subnav{display:flex;gap:4px;flex-wrap:wrap;padding:8px max(1.5vw,12px);background:var(--card);border-bottom:1px solid var(--line)}
+.subnav button{border:1px solid var(--line);background:var(--well);border-radius:18px;padding:0 14px;min-height:36px;cursor:pointer;font-weight:600;color:var(--mute)}
+.subnav button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.ysec,.gsec{display:none;min-height:0}.ysec.on,.gsec.on{display:grid}.gsec.doc.on,.ysec.doc.on{display:block;overflow:auto}
+#ys-peru{grid-template-columns:300px minmax(0,1fr) 470px}
+#ys-comp,#gs-unidades{grid-template-columns:330px minmax(0,1fr)}
+.ylist,.ctoc{border-right:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;min-height:0}
+.ymap{position:relative;background:var(--well);min-height:0}
+.ymap canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.mapleg{position:absolute;left:8px;bottom:8px;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;max-width:260px}
+.mapleg span{display:inline-flex;align-items:center;gap:4px;margin:1px 8px 1px 0}.mapleg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.maptip{position:absolute;pointer-events:none;background:var(--ink);color:var(--card);font-size:12.5px;padding:4px 8px;border-radius:6px;display:none;max-width:260px}
+.mapcapas{position:absolute;right:52px;top:8px;background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12.5px;display:flex;flex-direction:column;gap:2px;max-width:190px}.mapcapas summary{cursor:pointer;font-weight:600}.mapcapas details:not([open]){width:auto}.mapcapas label{display:flex;gap:6px;align-items:center;cursor:pointer}.mapcapas small{color:var(--mute);font-size:11px;line-height:1.25}
+.mapbtn{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px}
+.mapbtn button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:18px;cursor:pointer}
+.yficha{border-left:1px solid var(--line)}
+.ctext .ch1{font-size:26px;color:var(--accent)}.ctext .sec{font-size:19px;margin-top:22px}.ctext .sub{font-size:15.5px;margin:14px 0 4px}
+.ctext .figcap{font-size:13px;color:var(--mute);border-left:3px solid var(--line);padding-left:8px;margin:6px 0}
+.ctext mark{background:color-mix(in srgb,var(--beam) 45%,transparent)}
+.ctable{font-size:12.5px;margin:8px 0 14px}.ctable td{padding:3px 5px}
+.ctoc .list button{font-size:13.5px;padding:6px 10px}.ctoc .list button.l1{font-weight:700;color:var(--accent)}.ctoc .list button.l3{padding-left:24px;color:var(--mute)}
+.chip2{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;margin:1px 3px 1px 0;border:1px solid var(--line)}
+.gtab td,.gtab th{font-size:13.5px}
+.ttime td{padding:3px 8px}
+.relojbox{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start;margin:10px 0 16px}.reloj{width:280px;height:280px}
+.tbox{padding:12px 14px}.tlab{margin:10px 0 3px;font-size:13px;color:var(--mute);font-weight:600}.tbar{width:100%;display:block;border-radius:6px;overflow:hidden}
+.tbar .clic{cursor:pointer}.tbar .clic:hover rect{filter:brightness(1.12)}.tbar .sel rect{stroke:#111;stroke-width:4}.tbar text{pointer-events:none;fill:#1a1a1a}
+.teje{position:relative;height:16px;font-size:11px;color:var(--mute)}.teje span{position:absolute;transform:translateX(-50%)}.teje span:first-child{transform:none}.teje span:last-child{transform:translateX(-100%)}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 18px 14px;margin:14px 0}.pcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plist{margin:4px 0 8px 18px}.plist li{margin:4px 0}.pasos li{margin:6px 0}.quiz{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}.quiz .q button{display:block;width:100%;text-align:left;margin:4px 0;padding:6px 10px}
+.cdiag{width:100%;min-width:760px}
+@media(max-width:760px){.relojbox,.pcols{grid-template-columns:1fr}.reloj{margin:auto}}
+@media(max-width:1150px){#ys-peru{grid-template-columns:260px minmax(0,1fr)}#ys-peru .yficha{grid-column:1/-1;border-left:0}.ymap{min-height:420px}}
+@media(max-width:760px){#ys-peru,#ys-comp,#gs-unidades{grid-template-columns:1fr}.ylist,.ctoc{max-height:45vh}.ymap{min-height:60vh}}
+.idgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 16px;background:var(--well);padding:12px;border-radius:12px}
+.idgrid label{font-size:13.5px;font-weight:600}
+.idgrid input[type=number]{width:70px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#9aa6b6}
+@media(max-width:1150px){#atlas{grid-template-columns:240px minmax(0,1fr)}.ficha{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);max-height:none}}
+@media(max-width:760px){body{height:auto}#atlas{grid-template-columns:1fr}.catalog{max-height:46vh}.stage{height:58vh}#teoria{grid-template-columns:1fr}#teoria .stage{height:50vh}.stage{height:72vh;scroll-margin-top:96px}.ov.info{max-width:calc(100% - 20px);padding:6px 10px}.ov.info b{font-size:15px}.ov.info small{display:none}
+  .ov.views{top:auto;bottom:52px;left:6px;right:6px;max-width:none;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+  .ov.toggles{left:6px;right:6px;bottom:6px;max-width:none;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+  .ov.views>*,.ov.toggles>*{flex:none}.ov.legend,.ov.note{display:none}}
+.bfiltros{display:none}
+@media(max-width:760px){
+  header{position:sticky;top:0;z-index:30;padding:8px 10px;gap:4px}header h1{font-size:18px}header .sub{display:none}header .autor{font-size:12.5px}
+  nav.pages{flex-wrap:nowrap;overflow-x:auto;margin-left:0;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}nav.pages::-webkit-scrollbar{display:none}
+  nav.pages button{white-space:nowrap;min-height:38px;padding:0 12px;flex:none}
+  .filters{grid-template-columns:1fr auto}.filters select,.filters .count{display:none;grid-column:1/-1}.filters.abiertos select,.filters.abiertos .count{display:block}
+  .bfiltros{display:block;border:1px solid var(--line);background:var(--well);border-radius:10px;padding:0 12px;font:inherit;font-weight:600;color:var(--ink)}
+  .ftabs{overflow-x:auto;flex-wrap:nowrap}.ftabs button{white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+/* ---- Petrografía ---- */
+#petro.on{display:block;overflow:auto}.petro{max-width:1400px;margin:0 auto;padding:12px 18px 40px}
+.psec{display:none}.psec.on{display:block}#pet-rocas.on{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px}
+.plista{display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 170px);overflow:auto;position:sticky;top:0}
+.plista h4{margin:10px 0 2px;font-size:12px;color:var(--mute);font-weight:600}.plista button{text-align:left;padding:6px 10px;border:1px solid transparent;border-radius:8px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+.plista button:hover{background:var(--card);border-color:var(--line)}.plista button[aria-current=true]{background:#b0174d;color:#fff}
+.plista input,.plista select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.pimgs{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}.pimgs figure{margin:0;position:relative;flex:1 1 280px;max-width:420px}
+.pimgs canvas{width:100%;height:auto;aspect-ratio:1;display:block;border-radius:50%;background:#111;box-shadow:0 8px 24px #0003}
+#petMano{border-radius:14px;background:transparent;box-shadow:none;filter:drop-shadow(0 10px 14px #0005)}
+.pimgs figcaption{font-size:12.5px;color:var(--mute);text-align:center;margin-top:6px}
+.ptip{position:absolute;display:none;pointer-events:none;background:#1f2430;color:#fff;padding:4px 9px;border-radius:6px;font-size:13px;white-space:nowrap}
+.pctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}.pctl .lab{display:flex;align-items:center;gap:8px;flex:1;min-width:220px}.pctl input[type=range]{flex:1}
+.pcols2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pmins{display:flex;flex-wrap:wrap;gap:6px}.pmins .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid #0003}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,1fr);gap:20px;align-items:start}#terCv{width:100%;height:min(76vh,640px);color:var(--ink);cursor:crosshair;touch-action:none}
+.tsel select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}
+.terin{display:flex;flex-wrap:wrap;gap:10px}.terin label{display:flex;flex-direction:column;font-size:13px;gap:3px;font-weight:600}.terin input[type=number]{width:90px;font:inherit;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink)}
+.terin .chk{flex-direction:row;align-items:center;font-weight:400}.terres .tname{font-size:22px;font-weight:700;color:#b0174d;margin:12px 0 2px}
+.fuentes2 li{margin:5px 0}.terley h4{margin:14px 0 4px;font-size:13px}.terley ol{margin:0;padding-left:22px;columns:2;font-size:12.5px;color:var(--mute)}
+@media(max-width:860px){#pet-rocas.on,.tgrid,.pcols2{grid-template-columns:1fr}.plista{position:static;max-height:240px}}
+/* ---- enlaces ---- */
+.links{font-size:13.5px;margin:6px 0 10px;line-height:1.8}.links a{white-space:nowrap}
+/* ---- videos Heinrich Frank ---- */
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0}
+.vid{display:flex;gap:10px;align-items:center;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s,box-shadow .15s}
+.vid:hover{transform:translateY(-2px);border-color:#c4302b;box-shadow:0 6px 16px #0002}.vid b{display:block;font-weight:600;line-height:1.25}.vid small{color:var(--mute);font-size:12px}
+.play{flex:none;width:38px;height:28px;border-radius:7px;background:#c4302b;color:#fff;display:grid;place-items:center;font-size:13px}.play.refl{background:#6b5b3e}
+/* ---- Mi colección: fotos y notas ---- */
+#col.on{display:block;overflow:auto}.colwrap{max-width:1200px;margin:0 auto;padding:18px 22px 40px}
+.colbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.colbar input{flex:1;min-width:220px}
+.aph{margin:18px 0 6px}.apgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 10px}
+.apcard{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden;cursor:pointer;font:inherit;color:inherit}
+.apcard img,.apcard .apnota{width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee;display:flex;align-items:center;justify-content:center;font-size:34px}
+.apcard .apt{font-weight:600;padding:6px 8px 0;line-height:1.25}.apcard .src{padding:0 8px 8px}
+.apcard:hover{border-color:var(--acc,#b0174d)}.apadd{background:#b0174d;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.apadd:disabled{opacity:.6}.mini.peligro{color:#b3261e;border-color:#e3b1ac}
+.apdlg{border:0;border-radius:14px;padding:0;max-width:min(1100px,96vw);width:96vw;max-height:94vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
+.apdlg::backdrop{background:#0009}.apv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);min-height:60vh;max-height:94vh}
+.apfoto{position:relative;background:#111;display:flex;align-items:center;justify-content:center}.apfoto img{max-width:100%;max-height:94vh;object-fit:contain}
+.apnav{position:absolute;top:50%;transform:translateY(-50%);left:8px;font-size:34px;width:46px;height:60px;border:0;border-radius:8px;background:#0007;color:#fff;cursor:pointer}.apnav.der{left:auto;right:8px}.apnav:disabled{opacity:.25}
+.apn{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);color:#fff;background:#0008;padding:2px 10px;border-radius:10px;font-size:13px}
+.apinfo{position:relative;padding:14px 18px;overflow:auto}.apx{position:absolute;right:10px;top:8px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--ink)}
+.apmini{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.apmini img{width:64px;height:48px;object-fit:cover;border-radius:5px;cursor:pointer;opacity:.6;border:2px solid transparent}.apmini img.on{opacity:1;border-color:#b0174d}
+.apnota.grande{font-size:80px}.apacc{margin-top:12px}
+.apform{padding:18px 22px;overflow:auto;max-height:94vh;position:relative;display:flex;flex-direction:column;gap:9px}.apform label{display:flex;flex-direction:column;gap:3px;font-weight:600;font-size:13.5px}
+.apform input,.apform textarea{font:inherit;font-weight:400;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg,#fff);color:var(--ink)}
+.apfila{display:grid;grid-template-columns:1fr 1fr;gap:10px}.apprev{display:flex;flex-wrap:wrap;gap:10px}.apprev figure{margin:0;width:170px;display:flex;flex-direction:column;gap:4px}
+.apprev img{width:170px;height:120px;object-fit:cover;border-radius:7px}.apprev figure.quitada{opacity:.35}.apprev input{font-size:12.5px;padding:4px 6px;border:1px solid var(--line);border-radius:5px}
+@media(max-width:760px){.apv{grid-template-columns:1fr}.apfoto img{max-height:55vh}.apfila{grid-template-columns:1fr}}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Atlas 3D de Mineralogía</h1>
+    <div class="autor">Autor: <b>Ing. Carlo Magno ORMACHEA VALDEZ</b> · © 2026 · Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a></div>
+    <div class="sub" id="sub">Manual de Mineralogía de Dana-Hurlbut (2.ª ed.) · base Excel · webmineral</div>
+  </div>
+  <nav class="pages" id="pages">
+    <button data-p="atlas" aria-current="page">Atlas</button>
+    <button data-p="teoria">Teoría</button>
+    <button data-p="yacim">Yacimientos</button>
+    <button data-p="geo">Geología del Perú</button>
+    <button data-p="petro">Petrografía</button>
+    <button data-p="ident">Identificador</button>
+    <button data-p="fuentes">Fuentes</button>
+  </nav>
+</header>
+
+<!-- ============================ ATLAS ============================ -->
+<main class="page on" id="atlas">
+  <aside class="catalog">
+    <div class="filters">
+      <input type="search" id="q" placeholder="Buscar mineral, fórmula, roca…" aria-label="Buscar mineral">
+      <select id="fGrupo" aria-label="Grupo mineral"></select>
+      <select id="fSis" aria-label="Sistema cristalino"></select>
+      <select id="fOpt" aria-label="Clase óptica"></select>
+      <select id="fSrc" aria-label="Fuente"></select>
+      <select id="fYac" aria-label="Tipo de yacimiento"></select>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="list" id="list"></div>
+  </aside>
+
+  <section class="stage" id="stage">
+    <div class="loading" id="loading">Cargando la vitrina 3D…</div>
+    <div class="ov info" id="info"></div>
+    <div class="ov views">
+      <div class="seg" id="viewSel" role="group" aria-label="Vista 3D">
+        <button data-v="habit" aria-pressed="true">Hábito</button>
+        <button data-v="cell" aria-pressed="false">Red y celda</button>
+        <button data-v="struct" aria-pressed="false">Estructura</button>
+        <button data-v="opt" aria-pressed="false">Indicatriz</button>
+      </div>
+      <div class="seg" id="along" role="group" aria-label="Mirar a lo largo de un eje">
+        <button data-ax="0">‖a</button><button data-ax="1">‖b</button><button data-ax="2">‖c</button><button data-ax="fit" title="Encuadrar">⟲</button>
+      </div>
+    </div>
+    <div class="ov toggles" id="toggles"></div>
+    <div class="ov legend" id="legend"></div>
+    <div class="ov note" id="note" hidden></div>
+    <div class="tip" id="tip"></div>
+  </section>
+
+  <aside class="ficha">
+    <nav class="ftabs" id="ftabs">
+      <button data-t="gen" aria-selected="true">General</button>
+      <button data-t="cri" aria-selected="false">Cristalografía</button>
+      <button data-t="fis" aria-selected="false">Física</button>
+      <button data-t="opt" aria-selected="false">Óptica</button>
+      <button data-t="lam" aria-selected="false">Lámina delgada</button>
+      <button data-t="yac" aria-selected="false">Yacimiento y usos</button>
+      <button data-t="fot" aria-selected="false" id="tabFot">Fotos y notas</button>
+    </nav>
+    <div class="fbody" id="fbody"></div>
+  </aside>
+</main>
+
+<!-- ============================ TEORÍA ============================ -->
+<main class="page" id="teoria">
+  <div class="doc" id="tdoc">
+    <div class="tsec">
+      <a href="#t-sist">Sistemas y clases</a><a href="#t-miller">Índices de Miller</a><a href="#t-quim">Clasificación química</a>
+      <a href="#t-sil">Silicatos</a><a href="#t-fis">Propiedades físicas</a><a href="#t-opt">Óptica</a>
+    </div>
+    <h2 id="t-sist">Los 7 sistemas y las 32 clases cristalinas</h2>
+    <p>La simetría externa de un cristal es reflejo de su orden interno. Combinando ejes de rotación (2, 3, 4, 6), planos de simetría, centro de simetría y ejes de rotoinversión solo son posibles 32 combinaciones: las 32 clases o grupos puntuales. Se agrupan en 7 sistemas según la simetría mínima que comparten, que a su vez fija la forma de la celda. Pulsa una clase para ver en 3D su <b>forma general {hkl}</b> (la que tiene todas sus caras en posición general) con sus elementos de simetría.</p>
+    <div class="row" style="margin:6px 0 10px"><label class="lab" style="margin:0">Forma mostrada</label>
+      <div class="seg" id="tForm"><button data-f="g" aria-pressed="true">General {hkl}</button><button data-f="100" aria-pressed="false">{100}</button><button data-f="110" aria-pressed="false">{110}</button><button data-f="111" aria-pressed="false">{111}</button><button data-f="101" aria-pressed="false">{101}</button></div></div>
+    <div class="scroll"><table id="classTable"></table></div>
+    <h2 id="t-miller">Índices de Miller</h2>
+    <p>Una cara o un plano reticular corta los ejes en a/h, b/k y c/l. Los índices (hkl) son los inversos de esas intersecciones, reducidos a enteros; un 0 indica que el plano es paralelo a ese eje. Las llaves {hkl} designan la forma: el conjunto de caras equivalentes por simetría. En los sistemas hexagonal y trigonal se usan cuatro índices (hkil), con i = −(h + k). Elige índices y observa el plano en una celda cúbica a la derecha.</p>
+    <div class="row" id="millerRow"></div>
+    <p class="cap" id="millerTxt"></p>
+    <h2 id="t-quim">Clasificación química (Dana)</h2>
+    <p>Dana ordena los minerales por su anión o grupo aniónico dominante, porque los minerales con el mismo anión se parecen más entre sí que los que comparten catión. Recuento de los minerales de este atlas:</p>
+    <div id="chemTable"></div>
+    <h2 id="t-sil">Silicatos: polimerización del tetraedro SiO₄</h2>
+    <p>El tetraedro (SiO₄)⁴⁻ es la unidad de todos los silicatos. Según cuántos oxígenos comparte con tetraedros vecinos se forman grupos aislados, pares, anillos, cadenas, láminas o armazones tridimensionales. Al aumentar la polimerización sube la relación Si:O y cambian la exfoliación y el hábito: los filosilicatos se exfolian en láminas, los inosilicatos en prismas con ángulos de 87°/93° (piroxenos) o 56°/124° (anfíboles).</p>
+    <div id="silTable"></div>
+    <h2 id="t-fis">Propiedades físicas: dureza y densidad</h2>
+    <p>Dureza de Mohs frente a peso específico de los minerales del atlas: puntos grandes, los del Excel y del libro; puntos pequeños, el resto de especies de webmineral. Los minerales metálicos (sulfuros, óxidos de Fe) son densos; los silicatos con armazón abierto, ligeros. Pulsa un punto para abrir su ficha.</p>
+    <div class="fig" style="height:360px"><canvas id="cvHG"></canvas></div>
+    <div id="hgLegend" class="row"></div>
+    <h2 id="t-opt">Óptica mineral</h2>
+    <p>Los minerales cúbicos y amorfos son <b>isótropos</b> (un solo índice, negros con polarizadores cruzados). Los tetragonales, hexagonales y trigonales son <b>uniáxicos</b>: un eje óptico paralelo a c. Los rómbicos, monoclínicos y triclínicos son <b>biáxicos</b>: dos ejes ópticos que forman el ángulo 2V. La birrefringencia δ fija el color de interferencia en lámina delgada (30 µm), según la carta de Michel-Lévy, calculada aquí con las funciones de color CIE.</p>
+    <label class="lab" for="mlSel">Resaltar mineral</label>
+    <select class="sel" id="mlSel"></select>
+    <div class="fig" style="height:300px"><canvas id="cvML2"></canvas></div>
+    <div id="optCounts"></div>
+  </div>
+  <section class="stage" id="tstage">
+    <div class="ov info" id="tinfo"></div>
+    <div class="ov toggles" id="ttoggles"></div>
+  </section>
+</main>
+
+<!-- ============================ PETROGRAFÍA ============================ -->
+<main class="page" id="petro"></main>
+
+<!-- ============================ IDENTIFICADOR ============================ -->
+<main class="page" id="ident">
+  <div class="doc">
+    <h2>Identificador de minerales</h2>
+    <p>Combina las propiedades que observas en la muestra de mano o en lámina delgada; la lista se reduce a los minerales compatibles. Los valores salen del Excel y, para las especies que no están en él, de webmineral (el relieve de éstas se calcula a partir del índice de refracción). Por defecto se busca entre los minerales del Excel y del libro; puedes ampliar la búsqueda a todas las especies.</p>
+    <div class="idgrid" id="idgrid"></div>
+    <p class="count" id="idCount"></p>
+    <div class="scroll"><table id="idTable"></table></div>
+  </div>
+</main>
+
+<!-- ============================ YACIMIENTOS ============================ -->
+<main class="page" id="yacim">
+  <nav class="subnav" id="ySub" aria-label="Secciones de yacimientos">
+    <button data-s="peru" aria-pressed="true">Yacimientos del Perú</button>
+    <button data-s="tipos" aria-pressed="false">Tipos de yacimiento</button>
+    <button data-s="franjas" aria-pressed="false">Franjas metalogenéticas</button>
+    <button data-s="comp" aria-pressed="false">Compendio INGEMMET (texto completo)</button>
+  </nav>
+  <!-- Yacimientos del Perú: lista + mapa + ficha -->
+  <section class="ysec on" id="ys-peru">
+    <div class="ylist">
+      <div class="filters">
+        <input type="search" id="pq" placeholder="Buscar yacimiento, metal, distrito…" aria-label="Buscar yacimiento">
+        <select id="pTipo" aria-label="Tipo de yacimiento"></select>
+        <select id="pDep" aria-label="Departamento"></select>
+        <select id="pFuente" aria-label="Fuente"></select>
+        <select id="pEst" aria-label="Estado"></select>
+        <span class="count" id="pCount">Cargando…</span>
+      </div>
+      <div class="list" id="pList"></div>
+    </div>
+    <div class="ymap"><canvas id="pMap" aria-label="Mapa de yacimientos del Perú"></canvas>
+      <div class="mapcapas" id="pCapas"></div><div class="mapleg" id="pLeg"></div><div class="maptip" id="pTip"></div>
+      <div class="mapbtn"><button id="pZin" title="Acercar">+</button><button id="pZout" title="Alejar">−</button><button id="pZr" title="Ver todo el Perú">⟲</button></div></div>
+    <div class="yficha doc" id="pFicha"><p class="lead">Elige un yacimiento en la lista o en el mapa.</p></div>
+  </section>
+  <section class="ysec doc" id="ys-tipos">
+    <h2>Tipos de yacimientos minerales metálicos y no metálicos</h2>
+    <p>Cada tipo de yacimiento reúne una asociación característica de minerales. Aquí se indica para cada uno qué minerales son <b>mena</b> (lo que se explota), <b>minerales supergénicos</b> (de oxidación o enriquecimiento secundario), <b>ganga</b> (acompañantes sin valor), minerales de <b>alteración hidrotermal</b> (guías de exploración) e <b>indicadores</b>. Pulsa un mineral para abrir su ficha.</p>
+    <div class="seg" id="ySeg"><button data-y="" aria-pressed="true">Todos</button><button data-y="metálico" aria-pressed="false">Metálicos</button><button data-y="no metálico" aria-pressed="false">No metálicos</button></div>
+    <div id="ydoc"></div>
+  </section>
+  <section class="ysec doc" id="ys-franjas"><p class="lead">Cargando…</p></section>
+  <section class="ysec" id="ys-comp">
+    <div class="ctoc"><div class="filters"><input type="search" id="cq" placeholder="Buscar en el Compendio…" aria-label="Buscar en el Compendio"><span class="count" id="cCount"></span></div><div class="list" id="cToc"></div></div>
+    <div class="doc ctext" id="cText"><p class="lead">Cargando…</p></div>
+  </section>
+</main>
+
+<!-- ============================ GEOLOGÍA DEL PERÚ ============================ -->
+<main class="page" id="geo">
+  <nav class="subnav" id="gSub" aria-label="Secciones de geología">
+    <button data-s="tiempo" aria-pressed="true">Viaje por el tiempo</button>
+    <button data-s="ciclos" aria-pressed="false">Ciclos orogénicos</button>
+    <button data-s="batolitos" aria-pressed="false">Batolitos y magmatismo</button>
+    <button data-s="paleo" aria-pressed="false">Precámbrico y Paleozoico</button>
+    <button data-s="unidades" aria-pressed="false">Unidades geológicas</button>
+    <button data-s="glosario" aria-pressed="false">Glosario</button>
+  </nav>
+  <section class="gsec doc on" id="gs-tiempo"></section>
+  <section class="gsec doc" id="gs-ciclos"></section>
+  <section class="gsec doc" id="gs-batolitos"></section>
+  <section class="gsec doc" id="gs-paleo"></section>
+  <section class="gsec" id="gs-unidades">
+    <div class="ylist"><div class="filters"><input type="search" id="uq" placeholder="Buscar unidad, litología, etiqueta…" aria-label="Buscar unidad geológica"><select id="uTipo" aria-label="Tipo de unidad"></select><select id="uSis" aria-label="Sistema"></select><span class="count" id="uCount">Cargando…</span></div><div class="list" id="uList"></div></div>
+    <div class="doc" id="uFicha"><p class="lead">Elige una unidad geológica.</p></div>
+  </section>
+  <section class="gsec doc" id="gs-glosario"></section>
+</main>
+
+<!-- ============================ FUENTES ============================ -->
+<main class="page" id="fuentes">
+  <div class="doc" id="fdoc"></div>
+</main>
+
+<script type="module" src="js/a.js"></script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>

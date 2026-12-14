@@ -1,0 +1,20 @@
+/* ---- Petrografía ---- */
+#petro{display:block}.petro{max-width:1400px;margin:0 auto;padding:12px 18px 40px}
+.psec{display:none}.psec.on{display:block}#pet-rocas.on{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px}
+.plista{display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 170px);overflow:auto;position:sticky;top:0}
+.plista h4{margin:10px 0 2px;font-size:12px;color:var(--mute);font-weight:600}.plista button{text-align:left;padding:6px 10px;border:1px solid transparent;border-radius:8px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+.plista button:hover{background:var(--card);border-color:var(--line)}.plista button[aria-current=true]{background:#b0174d;color:#fff}
+.plista input,.plista select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.pimgs{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}.pimgs figure{margin:0;position:relative;flex:1 1 280px;max-width:420px}
+.pimgs canvas{width:100%;height:auto;aspect-ratio:1;display:block;border-radius:50%;background:#111;box-shadow:0 8px 24px #0003}
+#petMano{border-radius:14px;background:transparent;box-shadow:none;filter:drop-shadow(0 10px 14px #0005)}
+.pimgs figcaption{font-size:12.5px;color:var(--mute);text-align:center;margin-top:6px}
+.ptip{position:absolute;display:none;pointer-events:none;background:#1f2430;color:#fff;padding:4px 9px;border-radius:6px;font-size:13px;white-space:nowrap}
+.pctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}.pctl .lab{display:flex;align-items:center;gap:8px;flex:1;min-width:220px}.pctl input[type=range]{flex:1}
+.pcols2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pmins{display:flex;flex-wrap:wrap;gap:6px}.pmins .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid #0003}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,1fr);gap:20px;align-items:start}#terCv{width:100%;height:min(76vh,640px);color:var(--ink);cursor:crosshair;touch-action:none}
+.tsel select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}
+.terin{display:flex;flex-wrap:wrap;gap:10px}.terin label{display:flex;flex-direction:column;font-size:13px;gap:3px;font-weight:600}.terin input[type=number]{width:90px;font:inherit;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink)}
+.terin .chk{flex-direction:row;align-items:center;font-weight:400}.terres .tname{font-size:22px;font-weight:700;color:#b0174d;margin:12px 0 2px}
+.fuentes2 li{margin:5px 0}.terley h4{margin:14px 0 4px;font-size:13px}.terley ol{margin:0;padding-left:22px;columns:2;font-size:12.5px;color:var(--mute)}
+@media(max-width:860px){#pet-rocas.on,.tgrid,.pcols2{grid-template-columns:1fr}.plista{position:static;max-height:240px}}

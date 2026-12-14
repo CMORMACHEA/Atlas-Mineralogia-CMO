@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petrografía · Atlas 3D de Mineralogía</title>
+<style>
+:root{--ink:#1f2430;--mute:#6a6f7a;--line:#d9d6cf;--card:#fff;--bg:#f2f1ee}
+@media (prefers-color-scheme:dark){:root{--ink:#e8e6e1;--mute:#a3a7b0;--line:#3a3f4a;--card:#23272f;--bg:#181b21}}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:12px 18px;border-bottom:1px solid var(--line);background:var(--card)}header h1{margin:0;font-size:20px}header p{margin:0;font-size:12.5px;color:var(--mute)}
+a{color:#1d5fa8}h2{margin:6px 0}h3{margin:16px 0 6px;font-size:16px}.lead{color:var(--mute)}.src{font-size:12.5px;color:var(--mute)}
+.subnav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.subnav button,.seg button,.mini{font:inherit;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.subnav button[aria-pressed=true]{background:#b0174d;color:#fff;border-color:#b0174d}
+.seg{display:inline-flex}.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mini{padding:4px 10px;font-size:13px}.links a{margin-right:4px}
+</style>
+<link rel="stylesheet" href="petro.css">
+</head><body>
+<header><h1>Petrografía · Atlas 3D de Mineralogía</h1><p>Autor: <b>Ing. Carlo Magno ORMACHEA VALDEZ</b> · © 2026 · Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a></p></header>
+<main id="petro" class="on"></main>
+<script type="module">
+import { montarPetrografia } from './js/p.js';
+const base = new URLSearchParams(location.search).get('atlas');
+montarPetrografia(document.getElementById('petro'), { abrirMineral: id => { if (new URLSearchParams(location.search).has('escritorio')) location.href = 'http://atlas.mineral/' + encodeURIComponent(id); else if (base) location.href = base + '#' + id; } });
+</script>
+</body></html>

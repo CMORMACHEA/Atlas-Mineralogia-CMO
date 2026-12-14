@@ -1,0 +1,27 @@
+Atlas 3D de Mineralogía
+Copyright (c) 2026 Ing. Carlo Magno ORMACHEA VALDEZ
+
+Esta obra (textos, ilustraciones, diagramas, código fuente propio y organización
+de los datos) se distribuye bajo la licencia Creative Commons
+Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0).
+
+  Resumen:  https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es
+  Texto legal completo:  https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.es
+
+Puedes compartir y adaptar esta obra siempre que:
+  - Atribución: cites al autor (Ing. Carlo Magno ORMACHEA VALDEZ), enlaces la
+    licencia e indiques si hiciste cambios.
+  - NoComercial: no la uses con fines comerciales.
+  - CompartirIgual: si la modificas, distribuyas tu versión con esta misma licencia.
+
+Cita sugerida:
+  Ormachea Valdez, C. M. (2026). Atlas 3D de Mineralogía.
+  https://cmormachea.github.io/Atlas-Mineralogia-CMO/
+
+Componentes y datos de terceros (conservan sus propias licencias y derechos):
+  - three.js (vendor/three): licencia MIT, ver vendor/three/LICENSE.
+  - Lista IMA-CNMNC de símbolos minerales (Warr 2021), vía el paquete georefdatar (MIT).
+  - Límites del INEI; Natural Earth (dominio público); World Data Bank II.
+  - Datos tomados o adaptados de webmineral, del Manual de Mineralogía de
+    Dana-Hurlbut y de publicaciones del INGEMMET: los derechos son de sus autores.
+  - Videos y sitios web externos: solo se enlazan; sus derechos son de sus autores.
